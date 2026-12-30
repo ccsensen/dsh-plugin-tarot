@@ -1,0 +1,136 @@
+[
+  {
+    "name": "tarot_read_v1",
+    "description": "塔罗适用于关系、合作、行动选择、事项推进、内在反思和短期观察。不需要出生资料或独立起盘时间；只开放韦特／黄金黎明六种牌阵，不启用透特。缓存复用、永久存储和重新解析由工具内部保证，agent不得指定他人记录或决定是否复用旧盘。 完成一次塔罗起盘和当前问题的解析。默认省略template_id，由工具自动选阵。用户只描述分析角度{{reading:timeline_angle}}、关系、趋势、选项或要求帮忙选阵时，保留原话，不传template_id。仅当用户明确点名要用的牌阵{{reading:timeline_named}}才传对应编号。两个明确方案请传option_a与option_b，方案不清或超过两个先澄清。同一问题、背景、场景、选项及起牌方式一致时一小时内自动复用。明确观察周期用time_range，趋势牌不对应事件日期，换时间范围按新事项处理。附加分析中的复用及选阵建议不改变实抽结果。interpretation_allowed 为 false 时不采信牌义。明确追问用followup_cast_id，换事项不带原盘编号，明确重抽用parent_cast_id和recast_reason。",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4000,
+          "description": "用户当前实际问题，保留时间范围和指代。"
+        },
+        "context": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "用户明确提供的背景；未知内容不补写。"
+        },
+        "template_id": {
+          "type": "string",
+          "enum": [
+            "situation_obstacle_advice",
+            "past_present_future",
+            "relationship_7",
+            "decision_ab_5",
+            "celtic_10",
+            "sephiroth_10"
+          ],
+          "description": "仅填写用户指定的牌阵。过去现在未来阵对应past_present_future，现状阻碍建议阵对应situation_obstacle_advice，关系七张阵对应relationship_7，双方案选择阵对应decision_ab_5，生命之树阵对应sephiroth_10，凯尔特十字阵对应celtic_10。仅提到过去、现在、未来等分析维度时省略本字段。"
+        },
+        "scene": {
+          "type": "string",
+          "enum": [
+            "career",
+            "relationship",
+            "cooperation",
+            "action",
+            "reflection",
+            "short_term"
+          ],
+          "description": "按问题关注领域选择，缺省reflection。"
+        },
+        "orientation_policy": {
+          "type": "string",
+          "enum": [
+            "mixed_50_50",
+            "upright_only"
+          ],
+          "description": "韦特默认mixed_50_50；仅用户明确仅正位时用upright_only。"
+        },
+        "option_a": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "仅比较阵使用，来自用户原话的明确方案A。"
+        },
+        "option_b": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "仅比较阵使用，来自用户原话且不同于A的明确方案B。"
+        },
+        "time_range": {
+          "type": "object",
+          "description": "仅用户明确指定时填写。未来一个月、三个月、半年分别传 months=1、3、6。指定日期传 start_date 和 end_date，含首尾。两种方式互斥。",
+          "additionalProperties": false,
+          "properties": {
+            "months": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "start_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "end_date": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "months"
+              ]
+            },
+            {
+              "required": [
+                "start_date",
+                "end_date"
+              ]
+            }
+          ]
+        },
+        "followup_cast_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "仅明确追问同一事项时填写本会话原盘的 cast_id。更换事项、背景、选项或重抽时不填。"
+        },
+        "parent_cast_id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "仅用户明确要求重新起牌时关联原盘。"
+        },
+        "recast_reason": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "与parent_cast_id配套的明确重新起牌原因。"
+        }
+      },
+      "required": [
+        "question"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "original_json": {
+          "type": "object"
+        },
+        "frontend_json": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "original_json",
+        "frontend_json"
+      ]
+    },
+    "system": "tarot",
+    "rawName": "tarot_read_v1",
+    "operation": "tarot_read_v1",
+    "timeoutMs": 130000
+  }
+]

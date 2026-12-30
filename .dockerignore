@@ -1,0 +1,15 @@
+.git/
+.idea/
+node_modules/
+.venv/
+.env*
+__pycache__/
+*.sqlite*
+
+# Private data packs and former data paths.
+mcp-data/
+**/mcp-data/
+**/__pycache__/
+**/*.pyc
+**/*.sqlite*
+/runtime/tarot/data/knowledge.json

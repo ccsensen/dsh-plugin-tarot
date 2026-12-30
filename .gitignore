@@ -1,0 +1,27 @@
+.idea/
+.vscode/
+.DS_Store
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+dist/
+build/
+*.tgz
+.env
+.env.*
+*.log
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+
+# Private data packs and former data paths.
+mcp-data/
+**/mcp-data/
+/runtime/tarot/data/knowledge.json
